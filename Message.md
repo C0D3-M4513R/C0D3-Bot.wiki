@@ -1,20 +1,28 @@
 Welcome to the C0D3-Bot wiki!
 
 
-Available components of the `/message` data:
+## Available components of the `/message` data:
 - "flags" - See below
 - "content" - This is just a string and denotes what the message should say.  
 - "components" - An array of Arrays of [Buttons](https://discord.com/developers/docs/interactions/message-components#button-object-button-styles). The first, outer Array denotes the Row. The inner Array denotes the position of the Button inside the row. A max of 5 rows and a max of 5 buttons per row is allowed. That is a Discord limitation!
 - "replace_embeds" - An array of [Embeds](https://discord.com/developers/docs/resources/channel#embed-object). Will replace existing embeds when the `flags` specify to edit a new message. Otherwise will just be added like `add_embeds`.
 - "add_embeds" - An array of [Embeds](https://discord.com/developers/docs/resources/channel#embed-object). These embeds will always be appended to existing embeds. These embeds will go after `replace_embeds`.
 
-Flags:
+
+## Flags:
 - `"flags": "NoReply"` - Causes the bot to send a separate new message, so that the little reply to `User used message` is hidden. The bot has to have "Send Message" permissions in that channel, or errors will occur.
 - `"flags": "Ephemral"` - Makes the response only visible to the person running the command.
 - `"flags": "Reply"` - The default. Basically the same as `Ephemral`, but visible to everyone.
 - `"flags": {"Edit": {"id": messageId}}` - Causes the Bot to edit a previously sent message from the bot. This is useful in conjunction with `NoReply`
 
-Example:
+## Gui editors?
+
+A good place to have a nice gui editor of components and embeds is https://message.style/app/editor.
+After editing your components and embeds, just go to the json code.
+Then you can copy&past the components array (assuming you only added buttons) and the embed array.
+You might need to remove the id's on each component though.
+
+## Example:
 ```json
 {
    "flags": "NoReply",
