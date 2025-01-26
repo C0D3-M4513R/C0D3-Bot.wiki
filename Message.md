@@ -13,6 +13,7 @@ Welcome to the C0D3-Bot wiki!
 - `"flags": "NoReply"` - Causes the bot to send a separate new message, so that the little reply to `User used message` is hidden. The bot has to have "Send Message" permissions in that channel, or errors will occur.
 - `"flags": "Ephemral"` - Makes the response only visible to the person running the command.
 - `"flags": "Reply"` - The default. Basically the same as `Ephemral`, but visible to everyone.
+- `"flags": {"NoCommandReply":{id: messageid}}` - Causes the bot to send a new message (like with `"flags": "NoReply"`), but replies to the messageid in the same channel
 - `"flags": {"Edit": {"id": messageId}}` - Causes the Bot to edit a previously sent message from the bot. This is useful in conjunction with `NoReply`
 
 ## Gui editors?
